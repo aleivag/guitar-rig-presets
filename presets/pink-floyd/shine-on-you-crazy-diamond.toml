@@ -1,0 +1,180 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Shine On You Crazy Diamond"
+artist    = "Pink Floyd"
+album     = "Wish You Were Here"
+year      = 1975
+guitarist = "David Gilmour"
+genre     = ["progressive rock"]
+tags      = ["gilmour", "fuzz", "echo", "hiwatt", "stratocaster"]
+author    = "aleivag"
+guitar_rig = "7"
+links     = ["https://en.wikipedia.org/wiki/Shine_On_You_Crazy_Diamond"]
+description = '''
+Three presets for Gilmour's tone across *Shine On You Crazy Diamond (Parts I–V)*.
+
+All three share one rig, a **High White** (Hiwatt-style) amp with lots of clean
+headroom and a compressor in front, so you can switch between them without
+the volume jumping:
+
+| Preset | Use it for |
+|---|---|
+| **Shine On - Intro** | The slow, singing opening phrases: treble booster into the amp, Memory-Man-style delay |
+| **Shine On - Verse** | Clean, chimy chords and the four-note theme: treble booster, phaser, short tape echo |
+| **Shine On - Lead** | The fuzz solos: Big Fuzz, a touch of rotary speaker, longer tape echo |
+
+Play a Strat-style guitar on the bridge or bridge+middle pickups. Set the echo time
+to the song's tempo by ear; ngrr can't set milliseconds (see the ngrr docs).
+'''
+
+[defaults.fixed.Rack]
+"Limiter On/Off" = 1
+"Master Volume"  = 0.52
+
+[[preset]]
+name = "Shine On - Intro"
+part = "Part I, opening phrases"
+description = "Treble booster on, fuzz off. Delay Man gives the long, slightly modulated repeats."
+
+[[preset.component]]
+type    = "Tube Compressor"
+enabled = true
+params  = { Saturation = 0.59, Input = 0.285, Threshold = 0.6875, Ratio = 0.835, Attack = 0.24, Release = 0.122, Output = 0.667 }
+
+[[preset.component]]
+type    = "Treble Booster"
+enabled = true
+params  = { Boost = 0.14, Bright = 0.82 }
+
+[[preset.component]]
+type    = "Big Fuzz"
+enabled = false                    # in the rack, ready to switch on
+params  = { Sustain = "58%", Tone = "50%", Bass = 0.295, Treble = 0.5, Volume = 0.30 }
+
+[[preset.component]]
+type    = "High White"
+enabled = true
+params  = { Normal = 0.35, Brilliant = 0.35, Master = 1.0, Bass = "45%", Mid = "60%", Treble = "55%", Presence = "40%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 5, Volume = 0.615 }
+
+[[preset.component]]
+type    = "Phaser Nine"
+enabled = false
+params  = { Rate = 0.31, Depth = 0.17 }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = 0.412, Feedback = "28%", Mix = "23%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "18%", Size = 0.78, Predelay = 0.54 }
+
+[[preset]]
+name = "Shine On - Verse"
+part = "Parts I-V, clean theme and chords"
+description = "Slow phaser and a short tape echo. Lower amp gain than the intro."
+
+[preset.fixed.Rack]                # this preset doesn't need the limiter
+"Limiter On/Off" = 0
+
+[[preset.component]]
+type    = "Tube Compressor"
+enabled = true
+params  = { Saturation = 0.5, Input = 0.285, Threshold = 0.6875, Ratio = 0.6, Attack = 0.24, Release = 0.122, Output = 0.667 }
+
+[[preset.component]]
+type    = "Treble Booster"
+enabled = true
+params  = { Boost = "22%", Bright = 0.7 }
+
+[[preset.component]]
+type    = "Big Fuzz"
+enabled = false
+params  = { Sustain = "68%", Tone = "42%", Volume = "35%" }
+
+[[preset.component]]
+type    = "High White"
+enabled = true
+params  = { Normal = "28%", Brilliant = "28%", Master = 1.0, Bass = "40%", Mid = "55%", Treble = "57%", Presence = "40%" }
+
+[[preset.component]]
+type     = "Matched Cabinet Pro"
+enabled  = true
+template = "High White"
+params   = { Volume = 0.55 }
+
+[[preset.component]]
+type    = "Rotator"
+enabled = false
+params  = { Speed = 0, Mix = 0.235 }
+
+[[preset.component]]
+type    = "Phaser Nine"
+enabled = true
+params  = { Rate = 0.15, Depth = 0.17, Mix = 0.5 }
+
+[[preset.component]]
+type    = "Tape Echo"
+enabled = true
+params  = { Sync = 1, Feedback = "18%", "Echo Volume" = "13%", "Rev Volume" = 0, Dropouts = 0, Noise = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "15%", Size = 0.78, Predelay = 0.54, Bright = 0.5, Treble = 0.38, Stereo = 0.81 }
+
+[[preset]]
+name = "Shine On - Lead"
+part = "Solos"
+description = "Big Fuzz into the High White, a little rotary speaker, longer echoes."
+
+[[preset.component]]
+type    = "Tube Compressor"
+enabled = true
+params  = { Saturation = 0.59, Input = 0.285, Threshold = 0.6875, Ratio = 0.835, Attack = 0.24, Release = 0.122, Output = 0.667 }
+
+[[preset.component]]
+type    = "Treble Booster"
+enabled = false
+params  = { Boost = 0.14, Bright = 0.82 }
+
+[[preset.component]]
+type    = "Big Fuzz"
+enabled = true
+params  = { Sustain = "68%", Tone = "42%", Volume = "35%", Bass = 0.295, Treble = 0.5 }
+
+[[preset.component]]
+type    = "High White"
+enabled = true
+params  = { Normal = "40%", Brilliant = "40%", Master = 1.0, Bass = "45%", Mid = "65%", Treble = "50%", Presence = "35%" }
+
+[[preset.component]]
+type     = "Matched Cabinet Pro"
+enabled  = true
+template = "High White"
+
+[[preset.component]]
+type    = "Rotator"
+enabled = true
+params  = { Speed = 0, Mix = 0.235 }
+
+[[preset.component]]
+type    = "Phaser Nine"
+enabled = false
+params  = { Rate = 0.31, Depth = 0.17 }
+
+[[preset.component]]
+type    = "Tape Echo"
+enabled = true
+params  = { Sync = 1, Feedback = "38%", "Echo Volume" = "30%", "Rev Volume" = 0, Dropouts = 0, Noise = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "22%", Size = 0.85, Predelay = 0.54, Bright = 0.5, Treble = 0.38, Stereo = 0.81 }

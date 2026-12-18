@@ -1,0 +1,2 @@
+ngrr @ git+https://github.com/aleivag/ngrr
+markdown>=3.5

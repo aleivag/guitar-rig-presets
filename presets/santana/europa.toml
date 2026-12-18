@@ -1,0 +1,46 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Europa (Earth's Cry Heaven's Smile)"
+artist    = "Santana"
+album     = "Amigos"
+year      = 1976
+guitarist = "Carlos Santana"
+genre     = ["latin rock", "instrumental"]
+tags      = ["santana", "sustain", "lead", "singing tone"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+Santana's long, vocal sustain: a lightly driven **Skreamer** pushing the
+**Hot Solo+** lead channel, with a gentle stereo delay and a medium room.
+
+Use the neck humbucker. Let notes bloom into feedback; the amp is set for
+sustain, not saturation, so dig in for more bite and back off for the quiet parts.
+'''
+
+[[preset]]
+name = "Europa"
+part = "Lead"
+
+[[preset.component]]
+type    = "Skreamer"
+enabled = true
+params  = { Drive = "18%", Tone = "45%", Volume = "75%" }       # low drive, high level: a boost
+
+[[preset.component]]
+type    = "Hot Solo+"
+enabled = true
+params  = { Channel = 1, Overdrive = "60%", Bass = "50%", Mid = "72%", Treble = "40%", Presence = "33%" }
+
+[[preset.component]]
+type     = "Matched Cabinet Pro"
+enabled  = true
+template = "Hot Solo+"
+
+[[preset.component]]
+type    = "Twin Delay"
+enabled = true
+params  = { "Feedback L" = "15%", "Feedback R" = "15%", Mix = "12%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "20%", Size = 0.56, Predelay = 0.27, Bright = 0.58, Treble = 0.5, Stereo = 1.0 }
