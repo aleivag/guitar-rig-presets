@@ -32,10 +32,11 @@ builds sheets into `.ngrr` presets, and `site/build.py` builds the website.
 5. **Validate:** `ngrr check presets/<artist>/<song>.toml`, then `python site/build.py --check`.
    Fix every error.
 6. **Don't commit `.ngrr` files.** CI builds them.
-7. **Pull request** (only after the user agrees). CI comments with a download link to the built
-   presets so a human can listen to them in Guitar Rig; mention in the PR that AI-written presets are untested by ear: branch `preset/<artist-slug>-<song-slug>`,
+7. **Pull request** (only after the user agrees): branch `preset/<artist-slug>-<song-slug>`,
    commit `Add <Song> by <Artist>`, `gh pr create`. If there's no write access, fork first
-   (`gh repo fork --remote`).
+   (`gh repo fork --remote`). Say in the PR that AI-written presets haven't been checked by ear.
+   CI then comments with a download link to the built presets so a reviewer can listen to them
+   in Guitar Rig.
 
 ## Other changes
 
