@@ -1,0 +1,24 @@
+title = "Time"
+artist = "Pink Floyd"
+album = "The Dark Side of the Moon"
+year = 1973
+guitarist = "David Gilmour"
+description = "Temporary sheet to test the PR preview. Will not be merged."
+
+[[preset]]
+name = "Time - Solo"
+part = "Solo"
+
+[[preset.component]]
+type    = "Big Fuzz"
+enabled = true
+params  = { Sustain = "2:00", Tone = "11:00", Volume = "35%" }
+
+[[preset.component]]
+type    = "High White"
+enabled = true
+params  = { Normal = "40%", Mid = "65%" }
+
+[[preset.component]]
+type     = "Matched Cabinet Pro"
+template = "High White"
