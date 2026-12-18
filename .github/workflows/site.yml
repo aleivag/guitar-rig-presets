@@ -19,13 +19,46 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - name: Validate sheets
         run: python site/build.py --check
+
+      # Pull requests: build only the changed sheets so reviewers can try them in Guitar Rig.
+      # The comment with the download link is posted by pr-preview-comment.yml.
+      - name: Build preview of changed presets
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          git diff --name-only --diff-filter=AMR "$BASE"...HEAD -- presets/ | grep '\.toml$' > changed.txt || true
+          cat changed.txt
+          python site/preview.py preview $(cat changed.txt)
+          echo "$PR" > preview/pr-number
+          cat preview/comment.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: preset-preview
+          path: preview/presets/
+          retention-days: 14
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: preview-comment
+          path: |
+            preview/comment.md
+            preview/pr-number
+          retention-days: 2
+
       - name: Build site and presets
+        if: github.event_name != 'pull_request'
         run: |
           # reproducible presets: same sheet + same commit time = same bytes
           export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)

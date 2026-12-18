@@ -18,7 +18,9 @@ builds sheets into `.ngrr` presets, and `site/build.py` builds the website.
 4. **Write the sheet** at `presets/<artist-slug>/<song-slug>.toml`:
    - Slugs: lowercase ASCII letters, digits, hyphens (`led-zeppelin/since-ive-been-loving-you.toml`).
    - Required: `title`, `artist`, `description`. Also fill `album`, `year`, `guitarist`,
-     `genre`, `tags` and `author` if known.
+     `genre`, `tags` and `author` if known. The site groups songs by artist, then by album in
+     release order, so use the original studio album (not a compilation) and spell `artist`
+     exactly like the other sheets in the same folder.
    - One `[[preset]]` per distinct sound, named `"<Song> - <Part>"`, each with a `part` and a short `description`.
    - Signal chain: dynamics/boost/drive -> amp -> cabinet -> modulation -> delay -> reverb.
      Every amp needs a cabinet (`Matched Cabinet Pro` with `template = "<amp>"` when listed).
@@ -30,7 +32,8 @@ builds sheets into `.ngrr` presets, and `site/build.py` builds the website.
 5. **Validate:** `ngrr check presets/<artist>/<song>.toml`, then `python site/build.py --check`.
    Fix every error.
 6. **Don't commit `.ngrr` files.** CI builds them.
-7. **Pull request** (only after the user agrees): branch `preset/<artist-slug>-<song-slug>`,
+7. **Pull request** (only after the user agrees). CI comments with a download link to the built
+   presets so a human can listen to them in Guitar Rig; mention in the PR that AI-written presets are untested by ear: branch `preset/<artist-slug>-<song-slug>`,
    commit `Add <Song> by <Artist>`, `gh pr create`. If there's no write access, fork first
    (`gh repo fork --remote`).
 

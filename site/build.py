@@ -78,6 +78,47 @@ class Song:
     def artist(self):
         return str(self.meta.get("artist", self.artist_slug))
 
+    @property
+    def album(self) -> str:
+        return str(self.meta.get("album", "") or "")
+
+    @property
+    def year(self):
+        y = self.meta.get("year")
+        return y if isinstance(y, int) and y > 0 else None
+
+    @property
+    def album_slug(self) -> str:
+        return slugify(self.album) if self.album else "other-songs"
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "x"
+
+
+def plural(n: int, word: str) -> str:
+    return f"{n} {word}{'' if n == 1 else 's'}"
+
+
+def group_by_artist(songs: list[Song]) -> dict[str, list[Song]]:
+    """artist slug -> songs, artists sorted by name."""
+    out: dict[str, list[Song]] = {}
+    for song in sorted(songs, key=lambda x: (x.artist.lower(), x.title.lower())):
+        out.setdefault(song.artist_slug, []).append(song)
+    return out
+
+
+def group_by_album(songs: list[Song]) -> list[tuple[str, int | None, list[Song]]]:
+    """(album, year, songs) sorted by year then name; songs without an album last."""
+    albums: dict[str, list[Song]] = {}
+    for song in songs:
+        albums.setdefault(song.album, []).append(song)
+    out = []
+    for name, items in albums.items():
+        years = [x.year for x in items if x.year]
+        out.append((name, min(years) if years else None, sorted(items, key=lambda x: x.title.lower())))
+    return sorted(out, key=lambda a: (a[0] == "", a[1] or 9999, a[0].lower()))
+
 
 def load_songs(lib: ngrr.Library) -> tuple[list[Song], list[str]]:
     songs, errors = [], []
@@ -103,6 +144,12 @@ def load_songs(lib: ngrr.Library) -> tuple[list[Song], list[str]]:
             errors.append(f"{rel}: {ex}")
             continue
         songs.append(Song(path, sheet, built))
+    names: dict[str, set[str]] = {}
+    for song in songs:
+        names.setdefault(song.artist_slug, set()).add(song.artist)
+    for slug, found in names.items():
+        if len(found) > 1:
+            errors.append(f"presets/{slug}/: sheets disagree on the artist name: {', '.join(sorted(found))}")
     return songs, errors
 
 
@@ -191,7 +238,7 @@ def song_page(song: Song, lib: ngrr.Library) -> str:
             + md(pdef.description) + rack_html(pdef, data, lib) + "</article>")
     src = song.path.relative_to(ROOT).as_posix()
     body = f"""
-<p class="crumbs"><a href="../../index.html#{esc(song.artist_slug)}">{esc(song.artist)}</a></p>
+<p class="crumbs"><a href="../../index.html#artists">Artists</a> › <a href="../index.html">{esc(song.artist)}</a>{(' › <a href="../index.html#' + esc(song.album_slug) + '">' + esc(song.album) + '</a>') if song.album else ''}</p>
 <h1>{esc(song.title)}</h1>
 <p class="artist">{esc(song.artist)}</p>
 <dl class="facts">{''.join(facts)}</dl>
@@ -208,24 +255,53 @@ def song_page(song: Song, lib: ngrr.Library) -> str:
                 f"Guitar Rig 7 presets for {song.title} by {song.artist}")
 
 
+def song_card(song: Song, prefix: str, show_artist: bool, show_album: bool) -> str:
+    sub = []
+    if show_artist:
+        sub.append(song.artist)
+    if show_album and song.album:
+        sub.append(song.album)
+    if song.year:
+        sub.append(str(song.year))
+    names = ", ".join(p.name for p, _ in song.built)
+    return (f'<a class="card" href="{prefix}{esc(song.url)}index.html">'
+            f'<strong>{esc(song.title)}</strong><span>{esc(" · ".join(sub))}</span>'
+            f'<small>{plural(len(song.built), "preset")}: {esc(names)}</small></a>')
+
+
+def artist_page(items: list[Song]) -> str:
+    artist = items[0].artist
+    albums = group_by_album(items)
+    real = [a for a in albums if a[0]]
+    toc = " ".join(f'<a href="#{esc(items_[0].album_slug)}">{esc(name)}</a>' for name, _y, items_ in real)
+    sections = []
+    for name, year, songs_ in albums:
+        title = esc(name) if name else "Other songs"
+        when = f' <span class="muted">({year})</span>' if year and name else ""
+        cards = "".join(song_card(x, "../", show_artist=False, show_album=False) for x in songs_)
+        sections.append(f'<section class="album" id="{esc(songs_[0].album_slug)}"><h2>{title}{when}</h2>'
+                        f'<div class="cards">{cards}</div></section>')
+    guitarists = sorted({x.meta.get("guitarist") for x in items if x.meta.get("guitarist")})
+    n_presets = sum(len(x.built) for x in items)
+    body = f"""
+<p class="crumbs"><a href="../index.html#artists">Artists</a></p>
+<h1>{esc(artist)}</h1>
+<p class="artist">{plural(len(items), "song")} · {plural(n_presets, "preset")}{(' · ' + esc(', '.join(guitarists))) if guitarists else ''}</p>
+{('<p class="artists-nav left">' + toc + '</p>') if len(real) > 1 else ''}
+{''.join(sections)}
+"""
+    return page(f"{artist} | {SITE_TITLE}", body, 1, f"Guitar Rig 7 presets for songs by {artist}")
+
+
 def index_page(songs: list[Song]) -> str:
-    by_artist: dict[str, list[Song]] = {}
-    for s in sorted(songs, key=lambda s: (s.artist.lower(), s.title.lower())):
-        by_artist.setdefault(s.artist, []).append(s)
-    nav = " ".join(f'<a href="#{esc(v[0].artist_slug)}">{esc(a)}</a>' for a, v in by_artist.items())
-    groups = []
-    for artist, items in by_artist.items():
-        cards = []
-        for s in items:
-            m = s.meta
-            sub = " · ".join(str(m[k]) for k in ("album", "year") if m.get(k))
-            names = ", ".join(p.name for p, _ in s.built)
-            cards.append(f'<a class="card" data-song="{esc(s.url)}" href="{esc(s.url)}index.html">'
-                         f'<strong>{esc(s.title)}</strong><span>{esc(sub)}</span>'
-                         f'<small>{len(s.built)} preset{"s" if len(s.built) != 1 else ""}: {esc(names)}</small></a>')
-        groups.append(f'<section class="artist" id="{esc(items[0].artist_slug)}"><h2>{esc(artist)}</h2>'
-                      f'<div class="cards">{"".join(cards)}</div></section>')
-    n_presets = sum(len(s.built) for s in songs)
+    artists = []
+    for slug, items in group_by_artist(songs).items():
+        albums = [a for a, _y, _s in group_by_album(items) if a]
+        artists.append(
+            f'<a class="card" href="{esc(slug)}/index.html"><strong>{esc(items[0].artist)}</strong>'
+            f'<span>{plural(len(items), "song")}' + (f' · {plural(len(albums), "album")}' if albums else "") + '</span>'
+            f'<small>{esc(", ".join(albums))}</small></a>')
+    n_presets = sum(len(x.built) for x in songs)
     body = f"""
 <section class="hero">
 <h1>Guitar Rig presets for songs</h1>
@@ -233,11 +309,18 @@ def index_page(songs: list[Song]) -> str:
 <a href="https://github.com/aleivag/ngrr">ngrr</a> turns into Guitar Rig 7 presets.
 <a href="about.html">How it works</a> · <a href="{REPO}">Contribute</a></p>
 <input id="q" type="search" placeholder="Search songs, artists, guitarists, gear, tags…" autofocus autocomplete="off">
+<div class="filters">
+<select id="f-artist" aria-label="Artist"><option value="">All artists</option></select>
+<select id="f-album" aria-label="Album"><option value="">All albums</option></select>
+<select id="f-guitarist" aria-label="Guitarist"><option value="">All guitarists</option></select>
+</div>
 <p id="count" class="muted"></p>
 </section>
-<p class="artists-nav" id="artists">{nav}</p>
 <div id="results"></div>
-<div id="browse">{''.join(groups)}</div>
+<div id="browse">
+<h2 id="artists">Artists</h2>
+<div class="cards">{''.join(artists)}</div>
+</div>
 <script src="static/search.js"></script>
 """
     return page(SITE_TITLE, body, 0)
@@ -254,8 +337,8 @@ def search_index(songs: list[Song], lib: ngrr.Library) -> list[dict]:
         comps = sorted({c.type for p, _ in s.built for c in p.components})
         cats = sorted({lib.components[c].category for c in comps if c in lib.components})
         out.append({
-            "url": s.url, "title": s.title, "artist": s.artist,
-            "album": str(m.get("album", "")), "year": m.get("year", ""),
+            "url": s.url, "title": s.title, "artist": s.artist, "artist_url": f"{s.artist_slug}/",
+            "album": s.album, "year": s.year or "",
             "guitarist": str(m.get("guitarist", "")),
             "tags": as_list(m.get("genre")) + as_list(m.get("tags")),
             "presets": [{"name": p.name, "part": p.part} for p, _ in s.built],
@@ -314,6 +397,8 @@ def main(argv=None):
                 z.writestr(ngrr.safe_filename(pdef.name), data)
             z.write(s.path, f"{s.slug}.toml")
         (d / "index.html").write_text(song_page(s, lib), encoding="utf-8")
+    for slug, items in group_by_artist(songs).items():
+        (out / slug / "index.html").write_text(artist_page(items), encoding="utf-8")
     (out / "index.html").write_text(index_page(songs), encoding="utf-8")
     (out / "about.html").write_text(about_page((ROOT / "README.md").read_text(encoding="utf-8")), encoding="utf-8")
     (out / "search-index.json").write_text(json.dumps(search_index(songs, lib), ensure_ascii=False, indent=1),

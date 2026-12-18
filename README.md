@@ -75,7 +75,12 @@ Then open a pull request. Rules:
 - One song per file: `presets/<artist-slug>/<song-slug>.toml`, lowercase letters, digits and hyphens.
 - `title`, `artist` and `description` are required. Preset names look like `"<Song> - <Part>"`.
 - Say honestly what's approximated: Guitar Rig's components are models, and knob positions aren't real-world units.
+- Fill in `album` and `year`: the site groups each artist's songs by album, in release order.
+  Use exactly the same `artist` spelling as the other sheets in that folder.
 - Run `python site/build.py --check` (or `ngrr check`) before pushing.
+
+When you open the pull request, CI builds the presets of the sheets you changed and
+comments with a download link, so reviewers can load them in Guitar Rig and listen.
 
 ### With an AI assistant
 
