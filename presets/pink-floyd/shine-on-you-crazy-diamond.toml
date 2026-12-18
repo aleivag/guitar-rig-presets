@@ -106,8 +106,7 @@ params  = { Normal = "28%", Brilliant = "28%", Master = 1.0, Bass = "40%", Mid =
 [[preset.component]]
 type     = "Matched Cabinet Pro"
 enabled  = true
-template = "High White"
-params   = { Volume = 0.55 }
+params   = { Cabinet = 5, Volume = 0.55, "X-Fade" = 0.47, "Cab A/B" = 0, Stereo = 0 }   # the cab matched to the High White
 
 [[preset.component]]
 type    = "Rotator"
@@ -157,7 +156,7 @@ params  = { Normal = "40%", Brilliant = "40%", Master = 1.0, Bass = "45%", Mid =
 [[preset.component]]
 type     = "Matched Cabinet Pro"
 enabled  = true
-template = "High White"
+params   = { Cabinet = 5, Volume = 0.615, "X-Fade" = 0.47, "Cab A/B" = 0, Stereo = 0 }   # the cab matched to the High White
 
 [[preset.component]]
 type    = "Rotator"

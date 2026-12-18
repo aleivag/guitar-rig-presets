@@ -33,7 +33,7 @@ params  = { Channel = 1, Overdrive = "60%", Bass = "50%", Mid = "72%", Treble = 
 [[preset.component]]
 type     = "Matched Cabinet Pro"
 enabled  = true
-template = "Hot Solo+"
+params   = { Cabinet = 7, Volume = 0.22, "X-Fade" = 0.115, "Cab A/B" = 0, Stereo = 1 }   # the cab matched to the Hot Solo+
 
 [[preset.component]]
 type    = "Twin Delay"

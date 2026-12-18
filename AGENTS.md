@@ -23,7 +23,8 @@ builds sheets into `.ngrr` presets, and `site/build.py` builds the website.
      exactly like the other sheets in the same folder.
    - One `[[preset]]` per distinct sound, named `"<Song> - <Part>"`, each with a `part` and a short `description`.
    - Signal chain: dynamics/boost/drive -> amp -> cabinet -> modulation -> delay -> reverb.
-     Every amp needs a cabinet (`Matched Cabinet Pro` with `template = "<amp>"` when listed).
+     Every amp needs a cabinet: `Matched Cabinet Pro` with `Cabinet` set to the number listed for that amp in its notes (`ngrr components "Matched Cabinet Pro"`).
+   - Write every value explicitly. Don't use `template`: factory setups aren't shipped with ngrr, so CI can't build them.
    - Use only listed components. If the original gear has no match, use the closest one and
      say so in the description.
    - Knob values are positions (`0.45`, `"45%"`, `"2:00"`), not milliseconds or dB.

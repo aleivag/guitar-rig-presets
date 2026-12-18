@@ -43,8 +43,8 @@ enabled = true
 params  = { Sustain = "68%", Tone = "42%", Volume = "35%" }   # or clock positions: "2:00"
 
 [[preset.component]]
-type     = "Matched Cabinet Pro"
-template = "High White"
+type   = "Matched Cabinet Pro"
+params = { Cabinet = 5 }      # the cab matched to the High White
 ```
 
 [ngrr](https://github.com/aleivag/ngrr) turns each `[[preset]]` into a `.ngrr` file.
