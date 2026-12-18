@@ -1,0 +1,122 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Comfortably Numb"
+artist    = "Pink Floyd"
+album     = "The Wall"
+year      = 1979
+guitarist = "David Gilmour"
+genre     = ["progressive rock"]
+tags      = ["gilmour", "stratocaster", "hiwatt", "big muff", "delay", "solo"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+Two of rock's most famous solos. Gilmour played a Stratocaster through Hiwatt
+amps, with fuzz and lots of delay.
+
+- **High White** (Hiwatt style) is the base of every preset.
+- The first solo is a smoother overdrive.
+- The outro solo is the huge, sustaining **Big Fuzz** (Big Muff style) sound.
+
+| Preset | Use it for |
+|---|---|
+| **Comfortably Numb - Verse** | Clean chords behind "Hello, is there anybody in there?" |
+| **Comfortably Numb - Solo 1** | The first solo: smooth overdrive with delay |
+| **Comfortably Numb - Solo 2** | The outro solo: Big Muff sustain, long delay, big reverb |
+
+Bridge pickup for the solos (the outro solo is famously on the bridge pickup).
+Set the delay time to the tempo by ear: Gilmour's repeats are long and subtle.
+'''
+
+[[preset]]
+name = "Comfortably Numb - Verse"
+part = "Verse chords"
+description = "Clean Hiwatt-style tone, light compression, a slow chorus and a soft delay."
+
+[[preset.component]]
+type    = "Tube Compressor"
+enabled = true
+params  = { Ratio = "50%", Output = "65%" }
+
+[[preset.component]]
+type    = "High White"
+enabled = true
+params  = { Normal = "30%", Brilliant = "25%", Master = 1.0, Bass = "45%", Mid = "55%", Treble = "60%", Presence = "45%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 5, Volume = 0.6, "X-Fade" = 0.2, Stereo = 0 }   # High White's matched cab
+
+[[preset.component]]
+type    = "Ensemble"
+enabled = true
+params  = { Mix = "25%", Depth = "35%", Rate = "25%" }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "45%", Feedback = "20%", Mix = "15%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "15%", Size = "60%" }
+
+[[preset]]
+name = "Comfortably Numb - Solo 1"
+part = "First solo"
+description = "Overdrive pedal pushing the High White, medium delay."
+
+[[preset.component]]
+type    = "Skreamer"
+enabled = true
+params  = { Drive = "50%", Tone = "55%", Volume = "60%" }
+
+[[preset.component]]
+type    = "High White"
+enabled = true
+params  = { Normal = "45%", Brilliant = "35%", Master = 1.0, Bass = "45%", Mid = "65%", Treble = "55%", Presence = "40%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 5, Volume = 0.55, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "55%", Feedback = "30%", Mix = "22%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "20%", Size = "70%" }
+
+[[preset]]
+name = "Comfortably Numb - Solo 2"
+part = "Outro solo"
+description = "Big Fuzz into the High White, long tape-style echo and a big hall."
+
+[[preset.component]]
+type    = "Big Fuzz"
+enabled = true
+params  = { Sustain = "70%", Tone = "45%", Volume = "40%", Bass = "35%", Treble = "50%" }
+
+[[preset.component]]
+type    = "High White"
+enabled = true
+params  = { Normal = "40%", Brilliant = "35%", Master = 1.0, Bass = "45%", Mid = "65%", Treble = "50%", Presence = "35%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 5, Volume = 0.55, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Tape Echo"
+enabled = true
+params  = { Feedback = "35%", "Echo Volume" = "28%", "Rev Volume" = 0, Dropouts = 0, Noise = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "25%", Size = "85%", Predelay = "50%" }

@@ -1,0 +1,124 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Sweet Child o' Mine"
+artist    = "Guns N' Roses"
+album     = "Appetite for Destruction"
+year      = 1987
+guitarist = "Slash"
+genre     = ["hard rock"]
+tags      = ["slash", "les paul", "marshall", "jcm800", "wah", "solo"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+Slash's tone: a Les Paul-style guitar into a hot-rodded Marshall. The **Lead 800**
+(JCM800 style) is the base of every preset.
+
+| Preset | Use it for |
+|---|---|
+| **Sweet Child - Intro** | The famous intro riff: neck pickup, singing but defined |
+| **Sweet Child - Rhythm** | Verse and chorus rhythm: classic crunch |
+| **Sweet Child - Wah Solo** | The "Where do we go now" section: wah in front of the amp |
+| **Sweet Child - Lead** | The main solo: more gain and a touch of delay |
+
+The wah preset holds the wah in one position. Assign Cry Wah's **Wah** knob to an
+expression pedal in Guitar Rig to rock it.
+'''
+
+[[preset]]
+name = "Sweet Child - Intro"
+part = "Intro riff"
+description = "Moderate-gain JCM800-style tone with a short delay and a little room."
+
+[[preset.component]]
+type    = "Lead 800"
+enabled = true
+params  = { Preamp = "55%", Master = "55%", Bass = "45%", Mid = "60%", Treble = "60%", Presence = "55%", Boost = 0 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 10, Volume = 0.35, "X-Fade" = 0.15, Stereo = 0 }   # Lead 800's matched cab
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "30%", Feedback = "15%", Mix = "12%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "12%", Size = "50%" }
+
+[[preset]]
+name = "Sweet Child - Rhythm"
+part = "Verse and chorus rhythm"
+description = "Classic 80s Marshall crunch."
+
+[[preset.component]]
+type    = "Lead 800"
+enabled = true
+params  = { Preamp = "65%", Master = "55%", Bass = "50%", Mid = "60%", Treble = "60%", Presence = "55%", Boost = 0 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 10, Volume = 0.35, "X-Fade" = 0.15, Stereo = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "10%", Size = "45%" }
+
+[[preset]]
+name = "Sweet Child - Wah Solo"
+part = "\"Where do we go now\" section"
+description = "Cry Wah in front of a hotter amp."
+
+[[preset.component]]
+type    = "Cry Wah"
+enabled = true
+params  = { Wah = "50%" }
+
+[[preset.component]]
+type    = "Lead 800"
+enabled = true
+params  = { Preamp = "75%", Master = "55%", Bass = "45%", Mid = "65%", Treble = "55%", Presence = "50%", Boost = 1 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 10, Volume = 0.3, "X-Fade" = 0.15, Stereo = 0 }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "40%", Feedback = "15%", Mix = "12%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "14%", Size = "55%" }
+
+[[preset]]
+name = "Sweet Child - Lead"
+part = "Main solo"
+description = "Hot Lead 800 with the boost on, delay and reverb for a big lead."
+
+[[preset.component]]
+type    = "Lead 800"
+enabled = true
+params  = { Preamp = "75%", Master = "55%", Bass = "45%", Mid = "65%", Treble = "55%", Presence = "50%", Boost = 1 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 10, Volume = 0.3, "X-Fade" = 0.15, Stereo = 0 }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "45%", Feedback = "20%", Mix = "15%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "15%", Size = "60%" }

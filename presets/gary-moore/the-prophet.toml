@@ -1,0 +1,82 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "The Prophet"
+artist    = "Gary Moore"
+album     = "Still Got the Blues"
+year      = 1990
+guitarist = "Gary Moore"
+genre     = ["blues rock", "instrumental"]
+tags      = ["les paul", "marshall", "ambient", "sustain", "lead"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+A slow, atmospheric instrumental: long, crying notes over a hushed backing,
+drenched in delay and reverb. Same rig as *Still Got the Blues*, played softer
+and with more ambience.
+
+| Preset | Use it for |
+|---|---|
+| **The Prophet - Clean** | The quiet opening phrases: clean, wide, lots of space |
+| **The Prophet - Lead** | The main melody and climaxes: singing sustain, long echoes |
+
+Neck humbucker. Use your guitar volume for swells into the long notes.
+'''
+
+[[preset]]
+name = "The Prophet - Clean"
+part = "Quiet opening"
+description = "Clean amp, a subtle chorus, long delay and a big hall."
+
+[[preset.component]]
+type    = "Plex"
+enabled = true
+params  = { "Volume I" = "35%", "Volume II" = "20%", Bass = "45%", Mid = "55%", Treble = "50%", Presence = "40%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 11, Volume = 0.6, "X-Fade" = 0.25, Stereo = 0 }
+
+[[preset.component]]
+type    = "Choral"
+enabled = true
+params  = { Mix = "20%", Amount = "25%", Rate = "10%" }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "60%", Feedback = "35%", Mix = "25%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "30%", Size = "90%", Predelay = "50%" }
+
+[[preset]]
+name = "The Prophet - Lead"
+part = "Main melody"
+description = "Drive pedal into the Plex, long delay and big reverb: maximum sustain."
+
+[[preset.component]]
+type    = "Chainsaw"
+enabled = true
+params  = { Distortion = "50%", Low = "45%", High = "45%", Volume = "55%" }
+
+[[preset.component]]
+type    = "Plex"
+enabled = true
+params  = { "Volume I" = "60%", "Volume II" = "25%", Bass = "45%", Mid = "70%", Treble = "45%", Presence = "40%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 11, Volume = 0.5, "X-Fade" = 0.25, Stereo = 0 }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "65%", Feedback = "35%", Mix = "25%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "28%", Size = "85%", Predelay = "50%" }

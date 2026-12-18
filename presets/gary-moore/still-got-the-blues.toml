@@ -1,0 +1,76 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Still Got the Blues"
+artist    = "Gary Moore"
+album     = "Still Got the Blues"
+year      = 1990
+guitarist = "Gary Moore"
+genre     = ["blues rock"]
+tags      = ["les paul", "marshall", "sustain", "lead", "delay"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+Moore's singing, sustaining Les Paul tone: a Marshall pushed by an
+amp-in-a-box distortion pedal, with delay and reverb to make the notes bloom.
+
+- **Chainsaw** is a 1980s pedal voiced to sound like a British stack, a good stand-in
+  for the Marshall-style drive pedal of that era.
+- It feeds the **Plex**, the closest Guitar Rig has to a Marshall head.
+
+| Preset | Use it for |
+|---|---|
+| **Still Got the Blues - Verse** | The chord riff under the verses: lower gain, open and warm |
+| **Still Got the Blues - Lead** | The intro melody and the solos: thick sustain, delay and reverb |
+
+Use the neck humbucker for the leads. Set the delay time to the song's tempo by ear
+(roughly a quarter note at this slow tempo).
+'''
+
+[[preset]]
+name = "Still Got the Blues - Verse"
+part = "Verse rhythm"
+description = "Light crunch with a little reverb; let the chords ring."
+
+[[preset.component]]
+type    = "Plex"
+enabled = true
+params  = { "Volume I" = "50%", "Volume II" = "20%", Bass = "45%", Mid = "60%", Treble = "55%", Presence = "45%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 11, Volume = 0.55, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "18%", Size = "55%" }
+
+[[preset]]
+name = "Still Got the Blues - Lead"
+part = "Intro melody and solos"
+description = "Drive pedal into a hot Marshall-style amp, delay plus a long reverb for sustain."
+
+[[preset.component]]
+type    = "Chainsaw"
+enabled = true
+params  = { Distortion = "55%", Low = "50%", High = "50%", Volume = "55%" }
+
+[[preset.component]]
+type    = "Plex"
+enabled = true
+params  = { "Volume I" = "65%", "Volume II" = "25%", Bass = "45%", Mid = "70%", Treble = "50%", Presence = "45%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 11, Volume = 0.5, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "55%", Feedback = "25%", Mix = "20%", Depth = "5%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "22%", Size = "70%", Predelay = "40%" }

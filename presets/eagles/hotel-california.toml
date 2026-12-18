@@ -1,0 +1,78 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Hotel California"
+artist    = "Eagles"
+album     = "Hotel California"
+year      = 1976
+guitarist = "Don Felder, Joe Walsh"
+genre     = ["rock"]
+tags      = ["felder", "walsh", "les paul", "twin guitar", "solo", "12-string"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+The verses ride on a clean, arpeggiated part (a 12-string on the record).
+The outro is the twin-guitar solo trade between Don Felder and Joe Walsh, with
+humbucker guitars into overdriven amps.
+
+| Preset | Use it for |
+|---|---|
+| **Hotel California - Verse** | The clean arpeggios under the verses |
+| **Hotel California - Solo** | The outro solos and harmonized lines |
+
+On a 6-string, the verse preset's chorus helps suggest the 12-string shimmer.
+Neck pickup on a humbucker guitar for the solo.
+'''
+
+[[preset]]
+name = "Hotel California - Verse"
+part = "Verse arpeggios"
+description = "Clean American combo, light compression, chorus and spring reverb."
+
+[[preset.component]]
+type    = "Stomp Compressor"
+enabled = true
+params  = { Sustain = "40%", Output = "45%" }
+
+[[preset.component]]
+type    = "Twang Reverb"
+enabled = true
+params  = { Volume = "35%", Bright = 1, Bass = "35%", Mid = "55%", Treble = "60%", "Reverb On" = 1, "Reverb Volume" = "22%", Vibrato = 0 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 13, Volume = 0.55, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Choral"
+enabled = true
+params  = { Mix = "30%", Amount = "25%", Rate = "12%" }
+
+[[preset]]
+name = "Hotel California - Solo"
+part = "Outro solos"
+description = "Overdriven Plexi-style amp with a soft delay: smooth, singing leads."
+
+[[preset.component]]
+type    = "Skreamer"
+enabled = true
+params  = { Drive = "35%", Tone = "50%", Volume = "65%" }
+
+[[preset.component]]
+type    = "Plex"
+enabled = true
+params  = { "Volume I" = "65%", "Volume II" = "25%", Bass = "45%", Mid = "65%", Treble = "55%", Presence = "50%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 11, Volume = 0.5, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "40%", Feedback = "18%", Mix = "14%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "16%", Size = "60%" }

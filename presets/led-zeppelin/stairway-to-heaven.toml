@@ -1,0 +1,104 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Stairway to Heaven"
+artist    = "Led Zeppelin"
+album     = "Led Zeppelin IV"
+year      = 1971
+guitarist = "Jimmy Page"
+genre     = ["hard rock", "folk rock"]
+tags      = ["page", "telecaster", "12-string", "supro", "solo"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+Stairway builds from acoustic guitar to full band. The intro is acoustic, so
+the electric presets start with the 12-string part.
+
+- The 12-string parts were played on an electric 12-string. A touch of chorus
+  helps a 6-string suggest that shimmer.
+- The famous solo was a Telecaster into a small, overdriven combo (a Supro is
+  usually cited). The **Chicago** amp, a dirty 1950s-style combo, is the closest
+  match in Guitar Rig.
+
+| Preset | Use it for |
+|---|---|
+| **Stairway - 12 String** | "There's a feeling I get…" and the build-up: clean and shimmery |
+| **Stairway - Solo** | The solo: small cranked combo, Tele bridge pickup |
+| **Stairway - Final Verse** | "And as we wind on down the road…": heavy rhythm crunch |
+
+For the solo, a single-coil bridge pickup gets closest; on a humbucker guitar,
+lower the Chicago's Volume a little.
+'''
+
+[[preset]]
+name = "Stairway - 12 String"
+part = "12-string section and build-up"
+description = "Clean, bright amp with a subtle chorus to thicken a 6-string toward a 12-string."
+
+[[preset.component]]
+type    = "Stomp Compressor"
+enabled = true
+params  = { Sustain = "40%", Output = "45%" }
+
+[[preset.component]]
+type    = "Twang Reverb"
+enabled = true
+params  = { Volume = "35%", Bright = 1, Bass = "35%", Mid = "55%", Treble = "60%", "Reverb On" = 1, "Reverb Volume" = "20%", Vibrato = 0 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 13, Volume = 0.55, "X-Fade" = 0.2, Stereo = 0 }   # Twang Reverb's matched cab
+
+[[preset.component]]
+type    = "Choral"
+enabled = true
+params  = { Mix = "30%", Amount = "25%", Rate = "15%", Voices = "17%" }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "15%", Size = "55%" }
+
+[[preset]]
+name = "Stairway - Solo"
+part = "Guitar solo"
+description = "A small combo turned all the way up: raspy, midrange-heavy, with a short slap of room."
+
+[[preset.component]]
+type    = "Chicago"
+enabled = true
+params  = { Volume = "80%", Tone = "60%", Bright = 1 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 18, Volume = 0.5, "X-Fade" = 0.2, Stereo = 0 }   # Chicago's matched cab
+
+[[preset.component]]
+type    = "Delay Man"
+enabled = true
+params  = { Time = "20%", Feedback = "10%", Mix = "12%" }               # short slapback
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "18%", Size = "45%" }
+
+[[preset]]
+name = "Stairway - Final Verse"
+part = "Final verse (heavy rhythm)"
+description = "Cranked Plexi-style rhythm for the hard-rock ending."
+
+[[preset.component]]
+type    = "Plex"
+enabled = true
+params  = { "Volume I" = "75%", "Volume II" = "30%", Bass = "50%", Mid = "65%", Treble = "60%", Presence = "50%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 11, Volume = 0.5, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "15%", Size = "45%" }
