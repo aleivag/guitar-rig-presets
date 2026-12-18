@@ -1,0 +1,70 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Samba Pa Ti"
+artist    = "Santana"
+album     = "Abraxas"
+year      = 1970
+guitarist = "Carlos Santana"
+genre     = ["latin rock", "instrumental"]
+tags      = ["santana", "sustain", "singing tone", "lead"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+The ballad starts as a soft, almost vocal melody and grows into a sustaining,
+overdriven solo. Early Santana: a Gibson into a loud American tube combo,
+before his Mesa/Boogie years.
+
+The presets use the **Twang Reverb** (a 1960s American combo), cleaner for the
+melody and pushed by a Skreamer for the solo.
+
+| Preset | Use it for |
+|---|---|
+| **Samba Pa Ti - Melody** | The opening theme: warm, round, lightly broken up |
+| **Samba Pa Ti - Solo** | The faster second half: thick sustain that sings |
+
+Neck pickup, tone knob rolled back a little. Let notes ring and lean on vibrato.
+'''
+
+[[preset]]
+name = "Samba Pa Ti - Melody"
+part = "Opening melody"
+description = "Warm, slightly broken-up combo with a little spring reverb."
+
+[[preset.component]]
+type    = "Twang Reverb"
+enabled = true
+params  = { Volume = "55%", Bright = 0, Bass = "40%", Mid = "70%", Treble = "45%", "Reverb On" = 1, "Reverb Volume" = "18%", Vibrato = 0 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 13, Volume = 0.55, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "12%", Size = "50%" }
+
+[[preset]]
+name = "Samba Pa Ti - Solo"
+part = "Solo (second half)"
+description = "A Skreamer used as a boost pushes the amp into long, singing sustain."
+
+[[preset.component]]
+type    = "Skreamer"
+enabled = true
+params  = { Drive = "35%", Tone = "45%", Volume = "70%" }
+
+[[preset.component]]
+type    = "Twang Reverb"
+enabled = true
+params  = { Volume = "70%", Bright = 0, Bass = "40%", Mid = "75%", Treble = "45%", "Reverb On" = 1, "Reverb Volume" = "15%", Vibrato = 0 }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 13, Volume = 0.5, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "15%", Size = "55%" }

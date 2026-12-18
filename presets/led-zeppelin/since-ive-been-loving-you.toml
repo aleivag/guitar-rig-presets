@@ -1,0 +1,70 @@
+# Guitar Rig 7 presets. Build with: ngrr build <this file>   (https://github.com/aleivag/ngrr)
+title     = "Since I've Been Loving You"
+artist    = "Led Zeppelin"
+album     = "Led Zeppelin III"
+year      = 1970
+guitarist = "Jimmy Page"
+genre     = ["blues rock", "hard rock"]
+tags      = ["page", "les paul", "marshall", "slow blues", "lead"]
+author    = "aleivag"
+guitar_rig = "7"
+description = '''
+Page's slow-blues tone: a Les Paul into a loud, cranked British amp, with a lot of
+the drive coming from the guitar's volume knob and how hard he picks.
+
+The presets use the **Plex** (Marshall Plexi style), the closest Guitar Rig has to
+Page's Marshall stacks of that era, with a bit of room reverb.
+
+| Preset | Use it for |
+|---|---|
+| **Since I've Been Loving You - Verse** | The quieter verses and fills: guitar volume around 6–7 |
+| **Since I've Been Loving You - Solo** | The solo and the big climaxes: more gain and sustain |
+
+Use the bridge pickup on a humbucker guitar. Roll your guitar volume back for the
+verses and open it fully for the solo; the amp cleans up a lot.
+'''
+
+[[preset]]
+name = "Since I've Been Loving You - Verse"
+part = "Verses and fills"
+description = "Edge-of-breakup Plexi: cleans up with the guitar volume, growls when you dig in."
+
+[[preset.component]]
+type    = "Plex"
+enabled = true
+params  = { "Volume I" = "55%", "Volume II" = "25%", Bass = "45%", Mid = "65%", Treble = "60%", Presence = "50%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 11, Volume = 0.55, "X-Fade" = 0.2, Stereo = 0 }   # Plex's matched cab
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "18%", Size = "45%", Predelay = "30%", Bright = "45%" }
+
+[[preset]]
+name = "Since I've Been Loving You - Solo"
+part = "Solo"
+description = "Same amp pushed harder, a gentle boost for sustain, a little more room."
+
+[[preset.component]]
+type    = "Gain Booster"
+enabled = true
+params  = { Boost = "35%" }
+
+[[preset.component]]
+type    = "Plex"
+enabled = true
+params  = { "Volume I" = "78%", "Volume II" = "30%", Bass = "45%", Mid = "70%", Treble = "60%", Presence = "50%" }
+
+[[preset.component]]
+type    = "Matched Cabinet Pro"
+enabled = true
+params  = { Cabinet = 11, Volume = 0.5, "X-Fade" = 0.2, Stereo = 0 }
+
+[[preset.component]]
+type    = "Studio Reverb"
+enabled = true
+params  = { Mix = "22%", Size = "50%", Predelay = "30%", Bright = "45%" }
